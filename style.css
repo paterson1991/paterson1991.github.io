@@ -10,3 +10,5 @@ dialog{border:1px solid #34465f;border-radius:20px;background:#111b2c;color:whit
 @media(max-width:850px){.tv-categories{max-height:150px;overflow:auto}}
 
 .adult-gate{margin:20px 0;padding:30px;border:1px solid #6b536d;border-radius:20px;background:linear-gradient(135deg,#26182b,#121b2d);text-align:center}.adult-gate h2{font-size:28px;margin:0 0 12px}.adult-gate p:not(.eyebrow){max-width:650px;margin:0 auto;color:#c2b3c8;font-size:14px;line-height:1.7}.adult-gate-actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:24px}.adult-gate button{min-width:190px;padding:16px 22px;font-size:15px}
+
+.movie-tools{margin:0 0 20px}.movie-search{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.movie-search input{flex:1;min-width:220px;padding:14px 16px;border:1px solid #34445b;border-radius:12px;background:#09111e;color:white;font:inherit}.movie-search button{white-space:nowrap}.small-note{color:#71829b;font-size:11px;line-height:1.5}
