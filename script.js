@@ -68,7 +68,7 @@
   function play(item){
     if(hls){hls.destroy();hls=null}video.pause();video.removeAttribute("src");video.load();
     playerDialog.showModal();document.getElementById("playerMessage").textContent=item.archiveUrl?"Источник: Internet Archive. Если видео не запускается, открой страницу фильма в архиве.":"Если трансляция не запускается, канал может быть временно недоступен или не поддерживаться телевизором.";
-    if(/\\.m3u8?(?:$|[?#])/i.test(item.url)&&window.Hls&&Hls.isSupported()){hls=new Hls();hls.loadSource(item.url);hls.attachMedia(video);hls.on(Hls.Events.ERROR,(_,data)=>{if(data.fatal)document.getElementById("playerMessage").textContent="Не удалось запустить этот поток. Попробуй другой канал."})}
+    if(/\.m3u8?(?:$|[?#])/i.test(item.url)&&window.Hls&&Hls.isSupported()){hls=new Hls();hls.loadSource(item.url);hls.attachMedia(video);hls.on(Hls.Events.ERROR,(_,data)=>{if(data.fatal)document.getElementById("playerMessage").textContent="Не удалось запустить этот поток. Попробуй другой канал."})}
     else {video.src=item.url;video.play().catch(()=>{document.getElementById("playerMessage").textContent="Не удалось запустить MP4 в этом браузере. Открой страницу источника: "+(item.archiveUrl||item.url)})}
   }
   tabs.forEach(t=>t.addEventListener("click",()=>{view=t.dataset.view;render();if(view==="tv")loadTv();if(view==="movies"&&!moviesLoaded)loadMovies();}));
