@@ -1,0 +1,17 @@
+{
+  "headline": "NX Media",
+  "type": "pages",
+  "pages": [
+    {
+      "items": [
+        {
+          "type": "button",
+          "layout": "1,1,10,2",
+          "icon": "movie",
+          "label": "Открыть веб-версию NX Media",
+          "action": "link:https://paterson1991.github.io/"
+        }
+      ]
+    }
+  ]
+}
