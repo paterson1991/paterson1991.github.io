@@ -2,8 +2,8 @@
   "headline": "NX Media",
   "menu": [
     {
-      "icon": "movie",
-      "label": "Открыть NX Media",
+      "icon": "tv",
+      "label": "NX Media • ТВ и медиатека",
       "data": "https://paterson1991.github.io/msx/content.json"
     }
   ]
