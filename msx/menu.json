@@ -2,9 +2,9 @@
   "headline": "NX Media",
   "menu": [
     {
-      "title": "Открыть NX Media",
       "icon": "movie",
-      "action": "link:https://paterson1991.github.io/"
+      "label": "Открыть NX Media",
+      "data": "https://paterson1991.github.io/msx/content.json"
     }
   ]
 }
