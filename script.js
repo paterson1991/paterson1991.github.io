@@ -7,6 +7,7 @@
   ];
   const cards=document.getElementById("cards"),tabs=[...document.querySelectorAll(".tab")],sourceDialog=document.getElementById("sourceDialog"),playerDialog=document.getElementById("playerDialog"),video=document.getElementById("videoPlayer");
   const tvTools=document.getElementById("tvTools"),tvStatus=document.getElementById("tvStatus"),tvCategories=document.getElementById("tvCategories");
+  const adultGateDialog=document.getElementById("adultGateDialog");
   const playlistUrl="https://iptv-org.github.io/iptv/languages/rus.m3u";
   const adultPlaylistUrl="https://iptvmate.net/files/adult.m3u";
   let view="home",sources=load("nxmedia-sources",[]),favorites=load("nxmedia-favorites",[]),channels=[],adultChannels=[],activeCategory="Все каналы",playlistLoaded=false,adultLoaded=false,adultAllowed=false,hls=null;
@@ -78,14 +79,17 @@
     if(window.Hls&&Hls.isSupported()){hls=new Hls();hls.loadSource(item.url);hls.attachMedia(video);hls.on(Hls.Events.ERROR,(_,data)=>{if(data.fatal)document.getElementById("playerMessage").textContent="Не удалось запустить этот поток. Попробуй другой канал."})}
     else {video.src=item.url;video.play().catch(()=>{document.getElementById("playerMessage").textContent="Браузер или телевизор не поддерживает этот поток."})}
   }
+  function enterAdult(){adultAllowed=true;activeCategory="Все каналы";view="adult";render();loadAdult();}
   tabs.forEach(t=>t.addEventListener("click",()=>{
     const next=t.dataset.view;
     if(next==="adult"){
-      if(!adultAllowed){if(!confirm("Раздел содержит материалы 18+. Продолжая, ты подтверждаешь, что тебе исполнилось 18 лет и просмотр разрешён в твоём регионе."))return;adultAllowed=true;}
-      activeCategory="Все каналы";view="adult";render();loadAdult();return;
+      if(!adultAllowed){adultGateDialog.showModal();return;}
+      enterAdult();return;
     }
     view=next;render();if(view==="tv")loadTv();
   }));
+  document.getElementById("adultGateAccept").addEventListener("click",()=>{adultGateDialog.close();enterAdult()});
+  document.getElementById("adultGateCancel").addEventListener("click",()=>adultGateDialog.close());
   document.getElementById("openSource").addEventListener("click",()=>sourceDialog.showModal());
   document.getElementById("saveSource").addEventListener("click",e=>{e.preventDefault();const url=document.getElementById("sourceUrl").value.trim(),name=document.getElementById("sourceName").value.trim()||"Мой источник";if(!/^https?:\/\//i.test(url)){alert("Введи корректную ссылку, начинающуюся с http:// или https://");return}sources.push({id:"src-"+Date.now(),title:name,type:"Мой источник",mark:"▶",kind:"movies",url});save();sourceDialog.close();document.getElementById("sourceUrl").value="";document.getElementById("sourceName").value="";view="home";render()});
   document.getElementById("closePlayer").addEventListener("click",()=>{video.pause();if(hls){hls.destroy();hls=null}video.removeAttribute("src");video.load();playerDialog.close()});
