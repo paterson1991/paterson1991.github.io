@@ -1,9 +1,9 @@
 {
-  "headline": "NX Media",
+  "headline": "Кино",
   "menu": [
     {
-      "icon": "tv",
-      "label": "NX Media • ТВ и медиатека",
+      "icon": "movie",
+      "label": "Lampa • фильмы и сериалы",
       "data": "https://paterson1991.github.io/msx/content.json"
     }
   ]
