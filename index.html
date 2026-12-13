@@ -14,7 +14,6 @@
       <nav class="tabs" aria-label="Разделы">
         <button class="tab active" data-view="home">Главная</button>
         <button class="tab" data-view="tv">ТВ</button>
-        <button class="tab" data-view="adult">18+</button>
         <button class="tab" data-view="movies">Фильмы</button>
         <button class="tab" data-view="series">Сериалы</button>
         <button class="tab" data-view="favorites">Избранное</button>
@@ -35,6 +34,11 @@
         <div class="section-heading">
           <div><p class="eyebrow" id="sectionEyebrow">ТВОЯ КОЛЛЕКЦИЯ</p><h2 id="sectionTitle">Популярное</h2></div>
           <span class="hint">← → навигация · OK выбрать</span>
+        </div>
+        <div id="movieTools" class="movie-tools hidden">
+          <div class="movie-search"><input id="movieSearch" type="search" placeholder="Название фильма, например Sherlock Jr."><button class="primary-btn" id="movieSearchButton">Найти фильмы</button></div>
+          <p class="tv-note" id="movieStatus">Каталог открытых фильмов Internet Archive.</p>
+          <p class="small-note">В каталоге представлены материалы коллекции Prelinger. Условия использования проверяй на странице каждого фильма.</p>
         </div>
         <div id="tvTools" class="tv-tools hidden">
           <p class="tv-note" id="tvStatus">Загружаю открытый список русскоязычных каналов…</p>
@@ -57,15 +61,6 @@
       <p class="small-note">Добавляй только источники, которые разрешено смотреть и использовать в твоём регионе.</p>
     </form>
   </dialog>
-  <section id="adultGate" class="adult-gate hidden" aria-labelledby="adultGateTitle">
-    <p class="eyebrow">ВОЗРАСТНОЕ ОГРАНИЧЕНИЕ</p>
-    <h2 id="adultGateTitle">Раздел 18+</h2>
-    <p>Раздел предназначен только для совершеннолетних. Подтверди, что тебе исполнилось 18 лет и просмотр разрешён в твоём регионе.</p>
-    <div class="adult-gate-actions">
-      <button class="secondary-btn" id="adultGateCancel">Назад</button>
-      <button class="primary-btn" id="adultGateAccept">Мне есть 18 лет</button>
-    </div>
-  </section>
   <dialog id="playerDialog" class="player-dialog">
     <div class="player-wrap"><button class="close player-close" id="closePlayer">×</button><video id="videoPlayer" controls playsinline></video><p id="playerMessage">Если трансляция не запускается, канал может быть временно недоступен или не поддерживаться телевизором.</p></div>
   </dialog>
