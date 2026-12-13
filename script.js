@@ -9,7 +9,7 @@
   const tvTools=document.getElementById("tvTools"),tvStatus=document.getElementById("tvStatus"),tvCategories=document.getElementById("tvCategories");
   const adultGate=document.getElementById("adultGate");
   const playlistUrl="https://iptv-org.github.io/iptv/languages/rus.m3u";
-  const adultPlaylistUrl="https://iptvmate.net/files/adult.m3u";
+  const adultPlaylistUrl="https://raw.githubusercontent.com/Wh1t3zZ/YanG-1989/main/Adult.m3u";
   let view="home",sources=load("nxmedia-sources",[]),favorites=load("nxmedia-favorites",[]),channels=[],adultChannels=[],activeCategory="Все каналы",playlistLoaded=false,adultLoaded=false,adultAllowed=false,hls=null;
   function load(k,f){try{return JSON.parse(localStorage.getItem(k))||f}catch{return f}}
   function save(){localStorage.setItem("nxmedia-sources",JSON.stringify(sources));localStorage.setItem("nxmedia-favorites",JSON.stringify(favorites))}
