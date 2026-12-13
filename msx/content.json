@@ -7,8 +7,8 @@
         {
           "type": "button",
           "layout": "1,1,10,2",
-          "icon": "movie",
-          "label": "Открыть веб-версию NX Media",
+          "icon": "tv",
+          "label": "Открыть NX Media • ТВ",
           "action": "link:https://paterson1991.github.io/"
         }
       ]
