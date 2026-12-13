@@ -1,5 +1,5 @@
 {
-  "headline": "NX Media",
+  "headline": "Lampa",
   "type": "pages",
   "pages": [
     {
@@ -7,8 +7,15 @@
         {
           "type": "button",
           "layout": "1,1,10,2",
-          "icon": "tv",
-          "label": "Открыть NX Media • ТВ",
+          "icon": "movie",
+          "label": "Открыть Lampa • каталог фильмов",
+          "action": "link:https://lampa.mx"
+        },
+        {
+          "type": "button",
+          "layout": "1,3,10,2",
+          "icon": "home",
+          "label": "Открыть NX Media",
           "action": "link:https://paterson1991.github.io/"
         }
       ]
