@@ -5,10 +5,10 @@
       "icon": "movie",
       "label": "Открыть NX Media",
       "data": {
-        "headline": "NX Media",
+        "type": "pages",
         "items": [
           {
-            "label": "Открыть веб-версию NX Media",
+            "title": "Открыть веб-версию NX Media",
             "action": "link:https://paterson1991.github.io/"
           }
         ]
